@@ -1,0 +1,67 @@
+# Welcome to Python Playground! 🐍
+# 
+# This is a web-based Python IDE that lets you write and run 
+# Python code directly in your browser.
+#
+# Get started by writing some Python code below and 
+# clicking the Run button. You can also create new files
+# using the (+) button or upload files using the upload 
+# icon (↑) in the sidebar.
+#
+# Try this example:
+
+def FRec(a, b, n):
+    if n<2:
+        return n
+    else:
+        return a*FRec(n-1) + b*FRec(n-2)
+
+
+def FIte(a, b, n):
+    i=0
+    j=1
+    t=0
+
+    for k in range(0,n):
+        t=2*j + 1*i
+        i=j
+        j=t
+
+    print("El valor de Fibonacci ", n, " es ", i)
+
+print("Elegir valores de a y b? Y/N")
+x=input();
+
+if x=="Y":
+    a = int(input("Valor a: "))
+    b = int(input("Valor b: "))
+else:
+    a=1
+    b=1
+
+print("Defina valor de n")
+n = int(input())
+
+print("Elija un algoritmo:")
+print("1. Recursivo")
+print("2. Iterativo")
+print("3. Matricial")
+
+x=int(input())
+
+time.perf_counter_ns()
+if x==1:
+    FRec(a,b,n)
+elif x==2:
+    FIte(a,b,n)
+#elif x=3:
+#    FMat(a,b,n)
+else:
+        print("Error, opcion invalida.")
+time.perf_counter_ns()
+
+#n=int(input())
+#x=FRec(n)
+#print(x)
+
+# Happy coding!
