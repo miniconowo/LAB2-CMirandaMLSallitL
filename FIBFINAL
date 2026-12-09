@@ -61,8 +61,6 @@ def fibMatricial(n,a,b):
     Mn=potMatriz(M,n)
     return Mn[0][1]
 
-print(fibMatricial(n,a,b))
-
 print("Elegir valores de a y b? Y/N")
 x=input();
 
