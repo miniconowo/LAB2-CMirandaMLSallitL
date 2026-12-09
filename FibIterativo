@@ -1,0 +1,19 @@
+# Code written by Celeste Miranda on Python Playground! 🐍
+# 
+# Fibonacci Iterative fixed
+# 
+# Works for values of a=2 and b=1
+# Change these values in t if having a different a and/or b values
+n = int(input("Valor n: "))
+
+i=0
+j=1
+t=0
+
+for k in range(0,n):
+    t=2*j + 1*i
+    i=j
+    j=t
+    
+
+print("El valor de Fibonacci ", n, " es ", i)
