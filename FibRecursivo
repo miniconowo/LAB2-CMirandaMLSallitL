@@ -1,0 +1,22 @@
+# Welcome to Python Playground! 🐍
+# 
+# Code written by Celeste Miranda
+# On Python Playground
+# For advanced programming lab
+
+# Recursive Fibonacci function for values a=2 and b=1
+# Works for any a and b values by changing the numbers multiplicating
+
+def FRec(n):   
+
+    if n<2:
+        return n
+    else:
+        return 2*FRec(n-1) + 1*FRec(n-2)
+
+
+n=int(input())
+x=FRec(n)
+print(x)
+
+# Happy coding!
