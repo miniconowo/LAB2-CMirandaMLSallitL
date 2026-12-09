@@ -29,6 +29,40 @@ def FIte(a, b, n):
 
     print("El valor de Fibonacci ", n, " es ", i)
 
+def FMat(a,b,n):
+    def multMatrices(A,B):
+    return[
+        [
+            A[0][0]*B[0][0] + A[0][1]*B[1][0], #F0 C0
+            A[0][0]*B[0][1] + A[0][1]*B[1][1], #F0 C1
+        ],[
+            A[1][0]*B[0][0] + A[1][1]*B[1][0], #F1 C0
+            A[1][0]*B[0][1] + A[1][1]*B[1][1], #F1 C1
+        ],
+    ]
+
+def potMatriz(M,n):
+    result=[[1,0],[0,1]]
+    base=M
+
+    while n>0:
+        if n%2==1:
+            result=multMatrices(result,base)
+        base=multMatrices(base,base)
+        n//=2
+    return result
+
+def fibMatricial(n,a,b):
+    if n==0:
+        return 0
+    if n==1:
+        return 1
+    M=[[0,1],[b,a]]
+    Mn=potMatriz(M,n)
+    return Mn[0][1]
+
+print(fibMatricial(n,a,b))
+
 print("Elegir valores de a y b? Y/N")
 x=input();
 
