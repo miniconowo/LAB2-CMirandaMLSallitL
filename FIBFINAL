@@ -14,7 +14,7 @@ def FRec(a, b, n):
     if n<2:
         return n
     else:
-        return a*FRec(n-1) + b*FRec(n-2)
+        return a*FRec(a, b, n-1) + b*FRec(a, b, n-2)
 
 
 def FIte(a, b, n):
@@ -23,7 +23,7 @@ def FIte(a, b, n):
     t=0
 
     for k in range(0,n):
-        t=2*j + 1*i
+        t=a*j + b*i
         i=j
         j=t
 
