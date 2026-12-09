@@ -1,0 +1,113 @@
+import argparse
+import math
+import sys
+import time
+
+def FRec(n,a,b):
+    if n==0:
+        return 0
+    if n==1:
+        return 1
+    return a*FRec(n-1,a,b)+b*FRec(n-2,a,b)
+
+def FIte(n,a,b):
+    if n==0:
+        return 0
+    i=0
+    j=1
+    for k in range (2,n+1):
+        t=a*j+b*i
+        i=j
+        j=t
+    return j
+
+def multMatrices(A,B):
+    return[
+        [
+            A[0][0]*B[0][0] + A[0][1]*B[1][0], # F0 C0
+            A[0][0]*B[0][1] + A[0][1]*B[1][1], # F0 C1
+        ],[
+            A[1][0]*B[0][0] + A[1][1]*B[1][0], # F1 C0
+            A[1][0]*B[0][1] + A[1][1]*B[1][1], # F1 C1
+        ],
+    ]
+
+def potMatriz(M,n):
+    result=[[1,0],[0,1]]
+    base=M
+    while n>0:
+        if n%2==1:
+            result=multMatrices(result,base)
+        base=multMatrices(base,base)
+        n//=2
+    return result
+
+def fibMatricial(n,a,b):
+    if n==0:
+        return 0
+    if n==1:
+        return 1
+    M=[[0,1],[b,a]]
+    Mn=potMatriz(M,n)
+    return Mn[0][1]
+
+def contar_digitos(numero):
+    if numero==0:
+        return 1
+    bit_len=numero.bit_length()
+    if bit_len<100:
+        return len(str(numero))
+    shift=bit_len-100
+    top_bits=numero>>shift
+    return int(math.log10(top_bits)+shift*math.log10(2))+1
+
+def main():
+    parser=argparse.ArgumentParser(
+        description="Cálculo de sucesión generalizada G(n)"
+    )
+    parser.add_argument(
+        "--algo",
+        choices=["rec","iter","mat"], required=True,
+        help="Algoritmo a ejecutar",
+    )
+    parser.add_argument(
+        "--n", type=int, required=True, help="Índice"
+    )
+    parser.add_argument(
+        "--a", type=int, default=1, help="Coeficiente a (1 por defecto)"
+    )
+    parser.add_argument(
+        "--b", type=int, default=1, help="Coeficiente b (1 por defecto)"
+    )
+
+    args=parser.parse_args()
+    n=args.n
+    a=args.a
+    b=args.b
+
+    if args.algo=="rec":
+        sys.setrecursionlimit(max(1000,n+500))
+        func=FRec
+    elif args.algo=="iter":
+        func=FIte
+    else:
+        func=fibMatricial
+
+    inicioT=time.perf_counter()
+    resultado=func(n,a,b)
+    finT=time.perf_counter()
+
+    T=finT-inicioT
+    last20=resultado%(10**20)
+    digiTot=contar_digitos(resultado)
+
+    print(f"Algoritmo: {args.algo} || N: {n} || a: {a} || b: {b}")
+    print(f"Ultimos 20 dígitos: {last20:020d}"
+          if digiTot>=20
+          else f"Valor completo: {resultado}"
+    )
+    print(f"Cantidad de dígitos: {digiTot}")
+    print(f"Tiempo de ejecución: {T:.8f} segundos")
+
+if __name__=="__main__":
+    main()
