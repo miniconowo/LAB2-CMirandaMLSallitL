@@ -1,12 +1,6 @@
 # Código por Liam S.
 # Algoritmo matricial | Laboratorio 1
 
-# Ejemplo
-n=5
-a=1
-b=1
-
-
 def multMatrices(A,B):
     return[
         [
@@ -37,5 +31,3 @@ def fibMatricial(n,a,b):
     M=[[0,1],[b,a]]
     Mn=potMatriz(M,n)
     return Mn[0][1]
-
-print(fibMatricial(n,a,b))
